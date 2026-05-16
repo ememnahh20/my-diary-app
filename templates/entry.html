@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Diary Entry</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#f3e8ff;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    border:2px solid #d6b3ff;
+}
+
+h2{
+    color:#6a0dad;
+}
+
+.section{
+    margin-bottom:15px;
+}
+
+.label{
+    font-weight:bold;
+    color:#6a0dad;
+}
+
+.back{
+    display:inline-block;
+    margin-bottom:15px;
+    text-decoration:none;
+    color:#6a0dad;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a class="back" href="/">← Back</a>
+
+<div class="card">
+
+<h2>📖 Diary Entry</h2>
+
+<p><small>{{ entry.date_created.strftime('%Y-%m-%d %H:%M') }}</small></p>
+
+<div class="section">
+    <div class="label">Event:</div>
+    <div>{{ data.event }}</div>
+</div>
+
+<div class="section">
+    <div class="label">Date:</div>
+    <div>{{ data.date }}</div>
+</div>
+
+<div class="section">
+    <div class="label">Time:</div>
+    <div>{{ data.time }}</div>
+</div>
+
+<div class="section">
+    <div class="label">Place:</div>
+    <div>{{ data.place }}</div>
+</div>
+
+<div class="section">
+    <div class="label">Notes:</div>
+    <div>{{ data.notes }}</div>
+</div>
+
+<div class="section">
+    <div class="label">Diary:</div>
+    <div>{{ data.diary }}</div>
+</div>
+
+<div class="section">
+    <div class="label">Gratitude:</div>
+    <div>{{ data.gratitude }}</div>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

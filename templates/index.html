@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Diary Planner</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#f3e8ff;
+}
+
+/* MAIN CONTAINER */
+.container{
+    width:95%;
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    color:#6a0dad;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:15px;
+    align-items: stretch;
+}
+
+/* BOX */
+.box{
+    background:white;
+    border:2px solid #d6b3ff;
+    border-radius:12px;
+    padding:15px;
+    box-sizing:border-box;
+
+    /* IMPORTANT FIXES */
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+
+    overflow:hidden;
+    min-height: 100%;
+}
+
+/* TITLES */
+.box h3{
+    margin:0;
+    font-size:14px;
+    color:#6a0dad;
+}
+
+/* INPUTS */
+input, textarea{
+    width:100%;
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    box-sizing:border-box;
+
+    /* IMPORTANT FIX */
+    margin-top:0;
+}
+
+/* MAKE TEXTAREA CONTROLLED */
+textarea{
+    resize:none;
+}
+
+/* BUTTON */
+button{
+    background:#a855f7;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    width:100%;
+}
+
+/* TODO / REMEMBER LIST FIX */
+#todo-list, #remember-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+/* ENTRY */
+.entry{
+    background:white;
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+/* DELETE BUTTON */
+.delete{
+    background:red;
+    color:white;
+    padding:5px 8px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+    .grid{
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+function addTodo(){
+    let container = document.getElementById("todo-list");
+    let input = document.createElement("input");
+    input.name = "todo";
+    input.placeholder = "To do item";
+    container.appendChild(input);
+}
+
+function addRemember(){
+    let container = document.getElementById("remember-list");
+    let input = document.createElement("input");
+    input.name = "remember";
+    input.placeholder = "Remember item";
+    container.appendChild(input);
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+{% if session.get('user_id') %}
+    <div style="text-align:right;">
+        <a href="/logout">Logout</a>
+    </div>
+{% else %}
+    <div style="text-align:right;">
+        <a href="/login">Login</a> |
+        <a href="/register">Register</a>
+    </div>
+{% endif %}
+
+<h1>💜 My Planner Diary</h1>
+
+<form action="/add" method="POST">
+
+<div class="grid">
+
+    <!-- TO DO -->
+    <div class="box">
+        <h3>TO DO LIST</h3>
+        <div id="todo-list">
+            <input name="todo" placeholder="Task">
+        </div>
+        <button type="button" onclick="addTodo()">+ Add</button>
+    </div>
+
+    <!-- IMPORTANT DETAILS -->
+    <div class="box">
+        <h3>IMPORTANT DETAILS</h3>
+        <input name="event" placeholder="Event / Task">
+        <input name="date" type="date">
+        <input name="time" type="time">
+        <input name="place" placeholder="Place">
+        <textarea name="notes" placeholder="Notes"></textarea>
+    </div>
+
+    <!-- DIARY -->
+    <div class="box">
+        <h3>DIARY</h3>
+        <textarea name="diary" rows="6"></textarea>
+    </div>
+
+    <!-- REMEMBER -->
+    <div class="box">
+        <h3>REMEMBER</h3>
+        <div id="remember-list">
+            <input name="remember" placeholder="Reminder">
+        </div>
+        <button type="button" onclick="addRemember()">+ Add</button>
+    </div>
+
+    <!-- GRATITUDE -->
+    <div class="box">
+        <h3>TODAY I AM GRATEFUL FOR</h3>
+        <textarea name="gratitude"></textarea>
+    </div>
+
+    <!-- NOTES -->
+    <div class="box">
+        <h3>NOTES</h3>
+        <textarea name="notes_extra"></textarea>
+    </div>
+
+</div>
+
+<br>
+<button type="submit">SAVE ENTRY</button>
+
+</form>
+
+<!-- DISPLAY ENTRIES -->
+{% for e in entries %}
+<div class="entry">
+
+    <small>{{ e.date_created.strftime('%Y-%m-%d %H:%M') }}</small>
+
+    <p><b>{{ e.data.event }}</b></p>
+    <p>{{ e.data.date }} | {{ e.data.place }}</p>
+
+    <a href="/entry/{{ e.id }}">Open</a>
+    |
+    <a class="delete" href="/delete/{{ e.id }}">Delete</a>
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
